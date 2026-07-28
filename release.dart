@@ -8,6 +8,10 @@ import 'package:yaml_edit/yaml_edit.dart';
 
 const String logDir = 'logs';
 
+/// Updates the Dart SDK constraint for every workspace package to match the
+/// currently installed Dart SDK, then runs analyze/format/test for each and
+/// writes a summary log to [logDir]. Supports `--dry-run` to preview the
+/// commands without executing them.
 void main(List<String> arguments) async {
   final runner = ReleaseScriptRunner();
   await runner.run(arguments);
