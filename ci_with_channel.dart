@@ -6,7 +6,7 @@ import 'package:yaml/yaml.dart';
 /// Do not use this with GitHub Actions. It is a convenience script for running
 /// CI locally.
 ///
-/// Usage: dart tool/ci_with_channel.dart -c stable,beta
+/// Usage: dart run ci_with_channel.dart -c stable,beta
 
 Future<void> main(List<String> args) async {
   final parser = ArgParser()
