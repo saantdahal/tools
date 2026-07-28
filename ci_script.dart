@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'package:yaml/yaml.dart';
 
+/// Runs `dart analyze`, `dart format`, and tests for every package in the
+/// root pubspec.yaml workspace, honoring `skip_ci` and channel-specific
+/// `skip_ci_<channel>` exclusion lists. Intended for CI usage.
 Future<void> main() async {
   final rootDir = Directory.current;
   final pubspecFile = File(path.join(rootDir.path, 'pubspec.yaml'));
