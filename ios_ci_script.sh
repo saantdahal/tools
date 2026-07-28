@@ -12,7 +12,7 @@ flutter doctor -v
 # $1 = path to flutter module
 function flutter_packages_get() {
   echo "Fetching dependencies and building '$1'."
-  pushd $1
+  pushd "$1"
   flutter packages get
   popd
 }
