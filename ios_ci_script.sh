@@ -49,7 +49,7 @@ echo "Pre-caching ios artifacts, such as the Flutter.framework"
 flutter precache --no-web --no-linux --no-windows --no-fuchsia --no-android --no-macos
 
 echo "Fetching dependencies and building 'prebuilt_module/flutter_module'."
-pushd add_to_app/prebuilt_module/flutter_module
+pushd "add_to_app/prebuilt_module/flutter_module"
 flutter packages get
 flutter build ios-framework --xcframework --output="$(pwd)/../ios_using_prebuilt_module/Flutter"
 popd
