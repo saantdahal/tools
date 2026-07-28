@@ -220,8 +220,8 @@ class ReleaseScriptRunner {
         }
 
         if (command.displayName == 'dart analyze' &&
-                output.contains('issue found.') ||
-            output.contains('issues found.')) {
+            (output.contains('issue found.') ||
+                output.contains('issues found.'))) {
           issues.add(output);
         }
 
