@@ -1,27 +1,28 @@
 #!/bin/bash
 
 set -e
+set -o pipefail
 
 flutter doctor -v
 
 echo "Fetching dependencies and building 'prebuilt_module/flutter_module/'."
-pushd add_to_app/prebuilt_module/flutter_module/
+pushd "add_to_app/prebuilt_module/flutter_module/"
 flutter packages get
 flutter build aar
 popd
 
 echo "Fetching dependencies for 'plugin/flutter_module_using_plugin'."
-pushd add_to_app/plugin/flutter_module_using_plugin
+pushd "add_to_app/plugin/flutter_module_using_plugin"
 flutter packages get
 popd
 
 echo "Fetching dependencies for 'fullscreen/'."
-pushd add_to_app/fullscreen/flutter_module
+pushd "add_to_app/fullscreen/flutter_module"
 flutter packages get
 popd
 
 echo "Fetching dependencies for 'multiple_flutters/'."
-pushd add_to_app/multiple_flutters/multiple_flutters_module
+pushd "add_to_app/multiple_flutters/multiple_flutters_module"
 flutter packages get
 popd
 

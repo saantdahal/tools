@@ -8,6 +8,10 @@ import 'package:yaml_edit/yaml_edit.dart';
 
 const String logDir = 'logs';
 
+/// Updates the Dart SDK constraint for every workspace package to match the
+/// currently installed Dart SDK, then runs analyze/format/test for each and
+/// writes a summary log to [logDir]. Supports `--dry-run` to preview the
+/// commands without executing them.
 void main(List<String> arguments) async {
   final runner = ReleaseScriptRunner();
   await runner.run(arguments);
@@ -195,6 +199,8 @@ class ReleaseScriptRunner {
     ];
 
     final testDir = Directory(p.join(projectPath, 'test'));
+    // material_3_demo is intentionally excluded from the test step; see
+    // project history for context before removing this exception.
     if (projectName != 'material_3_demo' && testDir.existsSync()) {
       commands.add(
         Command('flutter test', 'Running tests...', 'flutter', ['test']),
@@ -213,15 +219,15 @@ class ReleaseScriptRunner {
       if (!didPass) {
         log(red.wrap('${command.displayName} failed for $projectName'), stderr);
 
-        if (command.displayName == 'pub upgrade' ||
-            command.displayName == 'pub get' &&
-                output.contains('Failed to update packages.')) {
+        if ((command.displayName == 'pub upgrade' ||
+                command.displayName == 'pub get') &&
+            output.contains('Failed to update packages.')) {
           issues.add(output);
         }
 
         if (command.displayName == 'dart analyze' &&
-                output.contains('issue found.') ||
-            output.contains('issues found.')) {
+            (output.contains('issue found.') ||
+                output.contains('issues found.'))) {
           issues.add(output);
         }
 

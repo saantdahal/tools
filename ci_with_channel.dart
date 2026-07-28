@@ -6,7 +6,7 @@ import 'package:yaml/yaml.dart';
 /// Do not use this with GitHub Actions. It is a convenience script for running
 /// CI locally.
 ///
-/// Usage: dart tool/ci_with_channel.dart -c stable,beta
+/// Usage: dart run ci_with_channel.dart -c stable,beta
 
 Future<void> main(List<String> args) async {
   final parser = ArgParser()
@@ -34,7 +34,11 @@ Future<void> main(List<String> args) async {
 
   List<String> channels;
   if (channelsArg != null) {
-    channels = channelsArg.split(',').map((c) => c.trim()).toList();
+    channels = channelsArg
+        .split(',')
+        .map((c) => c.trim())
+        .where((c) => c.isNotEmpty)
+        .toList();
   } else {
     // Default to current channel if none specified
     channels = [];

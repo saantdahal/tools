@@ -1,6 +1,7 @@
 #!/bin/bash
 
 set -e
+set -o pipefail
 
 flutter doctor -v
 
@@ -12,7 +13,7 @@ flutter doctor -v
 # $1 = path to flutter module
 function flutter_packages_get() {
   echo "Fetching dependencies and building '$1'."
-  pushd $1
+  pushd "$1"
   flutter packages get
   popd
 }
@@ -49,7 +50,7 @@ echo "Pre-caching ios artifacts, such as the Flutter.framework"
 flutter precache --no-web --no-linux --no-windows --no-fuchsia --no-android --no-macos
 
 echo "Fetching dependencies and building 'prebuilt_module/flutter_module'."
-pushd add_to_app/prebuilt_module/flutter_module
+pushd "add_to_app/prebuilt_module/flutter_module"
 flutter packages get
 flutter build ios-framework --xcframework --output="$(pwd)/../ios_using_prebuilt_module/Flutter"
 popd

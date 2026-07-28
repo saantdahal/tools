@@ -53,6 +53,8 @@ Future<void> main() async {
     }
   }
 
+  // Summarize so a CI log makes it obvious at a glance whether any
+  // workspace packages were skipped.
   print('');
   print('Done. Cleaned $cleaned package(s), skipped $skipped.');
 }
