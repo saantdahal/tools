@@ -1,5 +1,6 @@
 name: repo_tool
 description: A tool to automate release cleanup for the samples monorepo.
+publish_to: 'none'
 resolution: workspace
 
 environment:
