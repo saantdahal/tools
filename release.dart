@@ -213,9 +213,9 @@ class ReleaseScriptRunner {
       if (!didPass) {
         log(red.wrap('${command.displayName} failed for $projectName'), stderr);
 
-        if (command.displayName == 'pub upgrade' ||
-            command.displayName == 'pub get' &&
-                output.contains('Failed to update packages.')) {
+        if ((command.displayName == 'pub upgrade' ||
+                command.displayName == 'pub get') &&
+            output.contains('Failed to update packages.')) {
           issues.add(output);
         }
 
