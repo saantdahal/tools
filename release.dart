@@ -195,6 +195,8 @@ class ReleaseScriptRunner {
     ];
 
     final testDir = Directory(p.join(projectPath, 'test'));
+    // material_3_demo is intentionally excluded from the test step; see
+    // project history for context before removing this exception.
     if (projectName != 'material_3_demo' && testDir.existsSync()) {
       commands.add(
         Command('flutter test', 'Running tests...', 'flutter', ['test']),
