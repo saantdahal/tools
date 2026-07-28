@@ -34,7 +34,11 @@ Future<void> main(List<String> args) async {
 
   List<String> channels;
   if (channelsArg != null) {
-    channels = channelsArg.split(',').map((c) => c.trim()).toList();
+    channels = channelsArg
+        .split(',')
+        .map((c) => c.trim())
+        .where((c) => c.isNotEmpty)
+        .toList();
   } else {
     // Default to current channel if none specified
     channels = [];
